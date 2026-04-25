@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  /* Enhanced Misty Blue Palette (加強對比煙波藍) */
+  --color-primary: #8AA2B3;      /* 煙波藍 - 主品牌色 */
+  --color-primary-dark: #607D8B; /* 深煙波藍 - 操作主色 */
+  --color-deep: #263238;         /* 深墨藍 - 主標文字、頁首 (顯著加強對比) */
+  --color-content: #455A64;      /* 石墨藍 - 內文文字 (顯著加強對比) */
+  --color-muted: #607D8B;        /* 霧藍灰 - 次要文字 (顯著加強對比) */
+  --color-ivory: #F8FAFB;        /* 晨曦白 - 頁面背景 */
+  --color-secondary: #ECEFF1;    /* 淡霧藍 - 區塊背景 */
+  --color-border: #CFD8DC;       /* 冷霧灰 - 邊框分隔 */
+  --color-accent: #B5935B;       /* 柔沙金 - 點綴色 */
+  
+  /* Utility Colors */
+  --color-primary-light: #B0BEC5;
+  --color-secondary-light: #F5F7F8;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-content bg-ivory antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight text-deep;
+  }
+}
+
+/* Custom Utilities */
+.glass-card {
+  @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+}
+
+.premium-shadow {
+  @apply shadow-[0_20px_50px_rgba(15,23,42,0.1)];
+}
+
+.gold-gradient {
+  @apply bg-gradient-to-br from-[#D4B483] to-[#F0D9B5];
+}
+
+.navy-gradient {
+  @apply bg-gradient-to-br from-[#546E7A] to-[#78909C];
+}
+
+@media print {
+  .no-print,
+  nav,
+  footer,
+  [data-navbar],
+  [data-footer] {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .certificate-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .certificate-body {
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+}
+
